@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beaver Drug Scorecard</title>
+<meta name="description" content="Daily Rx processed and vaccine counts for Beaver Drug Floral and Gift.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <img class="logo" src="assets/logo.png" alt="Beaver Drug Floral and Gift">
+    <div class="divider"></div>
+    <div class="title-block">
+      <h1>Daily Scorecard</h1>
+      <p>Rx processed &amp; vaccines · updated nightly</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="sample-pill" id="sample-pill" hidden>Sample data</span>
+    <span class="status" id="status">Loading…</span>
+    <div class="clock">
+      <div class="time" id="clock-time">--:--</div>
+      <div class="date" id="clock-date"></div>
+    </div>
+    <a class="gear" href="upload.html" title="Upload data" aria-label="Upload data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    </a>
+  </header>
+
+  <main class="grid" id="grid">
+    <div class="empty">Loading the latest counts…</div>
+  </main>
+
+  <footer class="footer">
+    <span id="footnote">Comparisons use the same date last month.</span>
+    <span>Counts are by the date each Rx was dispensed.</span>
+  </footer>
+</div>
+
+<!-- After-hours screensaver (outside SHOW_FROM–SHOW_UNTIL in app.js) -->
+<div class="screensaver" id="screensaver" hidden>
+  <svg class="ss-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <ellipse cx="800" cy="470" rx="780" ry="300" fill="none" stroke="#DFE5F2" stroke-width="34" opacity=".10" transform="rotate(-10 800 470)"/>
+    <ellipse cx="800" cy="470" rx="640" ry="230" fill="none" stroke="#8098C8" stroke-width="22" opacity=".22" transform="rotate(-10 800 470)"/>
+    <ellipse cx="800" cy="470" rx="900" ry="380" fill="none" stroke="#3F5C99" stroke-width="40" opacity=".18" transform="rotate(-10 800 470)"/>
+    <circle cx="1240" cy="150" r="12" fill="#DFE5F2" opacity=".35"/>
+    <circle cx="380" cy="760" r="9" fill="#8098C8" opacity=".45"/>
+    <circle cx="1330" cy="740" r="14" fill="#DFE5F2" opacity=".25"/>
+    <circle cx="260" cy="190" r="7" fill="#8098C8" opacity=".4"/>
+  </svg>
+  <div class="ss-content" id="ss-content">
+    <div class="ss-badge"><img src="assets/logo.png" alt="Beaver Drug Floral and Gift"></div>
+    <div class="ss-time" id="ss-time">--:--</div>
+    <div class="ss-date" id="ss-date"></div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
