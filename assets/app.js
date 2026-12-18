@@ -366,11 +366,22 @@
       setTimeout(function () { if (!wantScreensaver(new Date())) { ss.hidden = true; drawCharts(); } }, 1200);
     }
   }
-  // Drift the content a little every minute so nothing burns into the TV.
-  function drift() {
+  // Bounce the logo and clock slowly around the screen (like a classic DVD screensaver)
+  // so nothing burns into the TV. Only runs while the screensaver is showing.
+  var bx = 40, by = 40, vx = 0.6, vy = 0.45; // px per frame at 60fps
+  var lastFrame = 0;
+  function bounce(t) {
+    requestAnimationFrame(bounce);
+    var ss = document.getElementById("screensaver");
+    if (ss.hidden) { lastFrame = 0; return; }
     var c = document.getElementById("ss-content");
-    var x = (Math.random() * 2 - 1) * 6, y = (Math.random() * 2 - 1) * 5;
-    c.style.transform = "translate(" + x.toFixed(2) + "vw," + y.toFixed(2) + "vh)";
+    var dt = lastFrame ? Math.min(50, t - lastFrame) / 16.67 : 1;
+    lastFrame = t;
+    var maxX = Math.max(0, ss.clientWidth - c.offsetWidth), maxY = Math.max(0, ss.clientHeight - c.offsetHeight);
+    bx += vx * dt; by += vy * dt;
+    if (bx <= 0) { bx = 0; vx = Math.abs(vx); } else if (bx >= maxX) { bx = maxX; vx = -Math.abs(vx); }
+    if (by <= 0) { by = 0; vy = Math.abs(vy); } else if (by >= maxY) { by = maxY; vy = -Math.abs(vy); }
+    c.style.transform = "translate(" + bx.toFixed(1) + "px," + by.toFixed(1) + "px)";
   }
   ["click", "keydown", "touchstart"].forEach(function (t) {
     document.getElementById("screensaver").addEventListener(t, function () { peekUntil = Date.now() + 2 * 60 * 1000; tickScreensaver(); });
@@ -378,9 +389,8 @@
 
   tickClock();
   tickScreensaver();
-  drift();
+  requestAnimationFrame(bounce);
   setInterval(function () { tickClock(); renderStatus(); tickScreensaver(); }, 15 * 1000);
-  setInterval(drift, 60 * 1000);
   load();
   setInterval(load, REFRESH_MS);
 

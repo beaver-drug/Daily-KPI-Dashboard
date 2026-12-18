@@ -128,14 +128,14 @@ body:not(.has-pointer) .gear { cursor: none; }
 .screensaver[hidden] { display: none; }
 .ss-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ss-content {
-  position: relative;
+  position: absolute; left: 0; top: 0;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  transition: transform 6s ease-in-out;
+  will-change: transform;
 }
-.ss-badge { margin-bottom: 3rem; }
-.ss-badge img { display: block; width: 34rem; max-width: 80vw; height: auto; }
+.ss-badge { margin-bottom: 2rem; }
+.ss-badge img { display: block; width: 24rem; max-width: 60vw; height: auto; }
 .ss-time {
-  font-size: 9rem; line-height: 1; font-weight: 700; letter-spacing: -0.04em;
+  font-size: 6rem; line-height: 1; font-weight: 700; letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   color: var(--graphite);
 }
