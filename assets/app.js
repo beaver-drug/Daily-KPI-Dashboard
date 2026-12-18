@@ -351,8 +351,8 @@
   var forced = (/[?&]mode=(dashboard|screensaver)/.exec(location.search) || [])[1] || null;
   var peekUntil = 0; // a tap/click/key on the screensaver shows the dashboard for 2 minutes
   function wantScreensaver(now) {
-    if (forced) return forced === "screensaver";
     if (Date.now() < peekUntil) return false;
+    if (forced) return forced === "screensaver";
     var h = now.getHours();
     return h < SHOW_FROM || h >= SHOW_UNTIL;
   }
