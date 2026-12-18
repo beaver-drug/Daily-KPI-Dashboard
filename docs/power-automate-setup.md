@@ -27,16 +27,18 @@ PioneerRx email (11:30 PM Mountain)
 (If the organization requires approval for fine-grained tokens, an owner approves it under the organization settings.)
 
 ## Part 2. Excel workbook and script
-1. In SharePoint/OneDrive create a blank workbook named **BVR KPI Backup.xlsx**.
+1. In OneDrive (or SharePoint) create a blank workbook named **BVR KPI Backup.xlsx**. (Built Dec 17, 2026 in Adaire's OneDrive, Documents folder.)
 2. Open it in **Excel for the web** → **Automate** tab → **New script**.
-3. Delete the sample code, paste the entire contents of `automation/beaver-nightly-script.ts` (from this repo), and **Save script** as `Beaver nightly`. Do not try to run it from the editor; it needs inputs from the flow. (If the script can't create its "Daily" backup table, the flow still works; the script reports that in its summary.)
+3. Delete the sample code, paste the entire contents of `automation/beaver-nightly-script.ts` (from this repo), and **Save script** as `Beaver nightly`. Do not try to run it from the editor; it needs inputs from the flow. (If the script can't create its "Daily" backup table, the flow still works; the script reports that in its summary.) If you type the script instead of pasting it, the editor auto-closes brackets and adds extra closing braces across lines, which is why the repo copy keeps each function's body on its own readable block but avoids backslash escapes. The Excel editor accepts only arrow functions in array callbacks (`map`, `forEach`, `some`); the older `function (x) {}` style shows a red error. A clean editor shows no red marks in the scrollbar.
 
 ## Part 3. Build the flow
+*Status: built, saved and turned **On** on Dec 17, 2026 at about 10:20 PM Central. First real run expected around 12:30 AM Central on Dec 18 (check Run history). Note: a newly saved flow turns itself On, so switch it Off if it is unfinished.*
+
 Go to make.powerautomate.com → **Create → Automated cloud flow**. Name it `Beaver KPI nightly`. Choose any trigger, then replace it with the steps below.
 
 1. **Trigger:** *When a new email arrives in a shared mailbox (V2)* (Office 365 Outlook).
    - Original Mailbox Address: `reports@therpgrx.com`
-   - Folder: the subfolder your Outlook rule moves the Beaver email into (or Inbox)
+   - Folder: the subfolder your Outlook rule moves the Beaver email into. As built: **Inbox > Beaver > KPI Dashboard** (pick it with the folder icon).
    - Only with Attachments: **Yes**. Include Attachments: **Yes**
    - Subject Filter: `BVR - Daily KPI Export Scheduled Delivery`
    - Settings (the `...` menu) → **Concurrency control** on, degree **1**.
@@ -50,7 +52,7 @@ Go to make.powerautomate.com → **Create → Automated cloud flow**. Name it `B
 4. **Compose**, rename it `Current text`. Expression:
    `base64ToString(replace(replace(body('Get_current_file')?['content'], decodeUriComponent('%0A'), ''), decodeUriComponent('%0D'), ''))`
 5. **Run script** (Excel Online (Business)), rename it `Run script`:
-   Location/Document Library/File = your **BVR KPI Backup.xlsx**, Script = `Beaver nightly`, `exportCsv` = output of `Export text`, `currentDailyCsv` = output of `Current text`.
+   Location/Document Library/File = your **BVR KPI Backup.xlsx**, Script = the script you saved (it shows as `Script` in the list if you did not rename it; do not pick the Nambe script), `exportCsv` = output of `Export text`, `currentDailyCsv` = output of `Current text`.
 6. **Condition:** `outputs('Run_script')?['body/result/daysUpdated']` is greater than `0`.
    - **If yes:** add **HTTP**, rename it `Save file`, with Secure Inputs/Outputs on:
      - Method `PUT`, same URI as step 3 (without `?ref=main`), same four headers
